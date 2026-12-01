@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Sécurité : seules ces sources sont autorisées. Pour brancher le LIS, ajouter son origine dans connect-src (voir docs/INTEGRATION-LIS.md). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.firebaseio.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseio.com; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex"><!-- copie de test : pas d'indexation Google -->
+<meta name="description" content="ZaidiLab, laboratoire d'analyses médicales à Tanger : prélèvement à domicile 7j/7, catalogue et tarifs des analyses, guide de préparation, en français, arabe et espagnol.">
+<meta name="theme-color" content="#12306b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZaidiLab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="assets/css/app.css">
+<script type="module" src="assets/js/app.js"></script>
+<title>ZaidiLab — Analyses médicales à Tanger</title>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Aller au contenu</a>
+<div class="app">
+
+<header class="top">
+  <img src="assets/img/logo.webp" width="44" height="44" alt="ZaidiLab">
+  <b>ZaidiLab · زايدي لاب</b>
+  <div class="langs" role="group" aria-label="Langue / اللغة / Idioma">
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="true" class="on">FR</button>
+    <button type="button" data-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">ع</button>
+    <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+  </div>
+</header>
+<div class="banner" id="offline" role="status" hidden>📡 <span data-i="offline">Hors connexion : l’app reste consultable, l’envoi reprendra avec la connexion.</span></div>
+
+<main id="main">
+
+<!-- ACCUEIL -->
+<section class="page on" id="p-home">
+  <div class="hero c">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <img class="badge" src="assets/img/badge.webp" width="196" height="196" alt="ZaidiLab — مختبر التحاليل الطبية">
+    <div class="hello" data-i="hello">Bienvenue chez ZaidiLab 👋</div>
+    <h1 data-i="h1">Votre santé, nos analyses, chez vous.</h1>
+    <p data-i="hsub">Centre d’analyses médicales à Tanger — prélèvement à domicile 7j/7.</p>
+    <div class="status" role="status"><span class="dot" id="dot"></span><span id="stat"></span></div>
+    <div class="cta">
+      <button type="button" class="btn btn-w" data-go="request"><span aria-hidden="true">🏠</span> <span data-i="cta1">Prélèvement à domicile</span></button>
+      <button type="button" class="btn btn-g" data-go="tests"><span aria-hidden="true">🧪</span> <span data-i="cta2">Voir les analyses</span></button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><i aria-hidden="true">🏠</i><span data-i="s1">À domicile</span></div>
+    <div class="stat"><i aria-hidden="true">⚡</i><span data-i="s2">Résultats rapides</span></div>
+    <div class="stat"><i aria-hidden="true">🔒</i><span data-i="s3">100 % confidentiel</span></div>
+  </div>
+
+  <h2 class="sec"><span aria-hidden="true">✨</span> <span data-i="dtitle">Nos 9 spécialités</span></h2>
+  <div class="chips" id="discs"></div>
+
+  <h2 class="sec"><span aria-hidden="true">🚀</span> <span data-i="how">Comment ça marche</span></h2>
+  <div class="steps" id="steps"></div>
+
+  <h2 class="sec"><span aria-hidden="true">📍</span> <span data-i="more">Services &amp; contact</span></h2>
+  <div class="card grad">
+    <h3><span aria-hidden="true">📄</span> <span data-i="res_t">Mes résultats</span></h3>
+    <p data-i="res_d">Demandez vos résultats en un instant : le laboratoire vous répond sur WhatsApp.</p>
+    <button type="button" class="btn btn-w full" data-go="results"><span aria-hidden="true">💬</span> <span data-i="res_b">Demander mes résultats</span></button>
+  </div>
+  <div class="card grad2">
+    <h3><span aria-hidden="true">🩺</span> <span data-i="doc_t">Médecins partenaires</span></h3>
+    <p data-i="doc_d">Vous êtes médecin ? Adressez vos patients à ZaidiLab simplement.</p>
+    <button type="button" class="btn btn-w full" data-act="wa" data-arg="doc_msg"><span aria-hidden="true">💬</span> <span data-i="doc_b">Devenir partenaire</span></button>
+  </div>
+
+  <div class="card">
+    <h3><span aria-hidden="true">🕐</span> <span data-i="hrs">Horaires</span></h3>
+    <table class="hours">
+      <tr><td data-i="wk">Lundi – Vendredi</td><td><span class="ltr" id="h-wk">07:30 – 21:00</span></td></tr>
+      <tr><td data-i="we">Samedi – Dimanche</td><td><span class="ltr" id="h-we">08:00 – 18:00</span></td></tr>
+    </table>
+    <div class="row">
+      <a class="btn btn-n" data-tel="appel" href="tel:+212601501476"><span aria-hidden="true">📞</span> <span data-i="call">Appeler</span></a>
+      <button type="button" class="btn btn-wa" data-act="wa"><span aria-hidden="true">💬</span> WhatsApp</button>
+    </div>
+    <p style="margin:12px 0 10px"><span aria-hidden="true">📍</span> <span data-i="addr">278, bd Moulay Ali Cherif, Dchar Ben Dibane, 90060 Tanger</span></p>
+    <p class="near" data-i="near">En face du souk El Warda (Ben Dibane)</p>
+    <a class="btn btn-l full" data-lien="carte" href="https://maps.app.goo.gl/2zLtQqDvdvRysiZZ7" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> <span data-i="map">Ouvrir dans Google Maps</span></a>
+    <p class="contacts" id="contacts">☎️ 05 39 35 60 54 · 05 39 95 91 16<br>✉️ zaidilabtanger@gmail.com · 🌐 www.zaidilab.com</p>
+  </div>
+  <div class="card">
+    <h3><span aria-hidden="true">📍</span> <span data-i="ct_t">Suivi du préleveur en direct</span></h3>
+    <p data-i="ct_d">Voyez où se trouve notre préleveur pendant sa tournée à domicile.</p>
+    <button type="button" class="btn btn-n full" data-go="track"><span aria-hidden="true">🛵</span> <span data-i="ct_b">Voir le suivi</span></button>
+  </div>
+  <div class="foot">ZaidiLab © Tanger · <span data-i="ver">Version</span> <span id="ver"></span><br>
+    <a href="politique-confidentialite.html" target="_blank" rel="noopener" data-i="privacy">Confidentialité</a> ·
+    <button type="button" data-go="prel" data-i="prel_link">Espace préleveur</button></div>
+</section>
+
+<!-- ANALYSES -->
+<section class="page" id="p-tests">
+  <h2 class="t" data-i="tt">Catalogue des analyses</h2>
+  <p class="s" data-i="ts">Appuyez sur + pour ajouter une analyse à votre demande.</p>
+  <input class="search" id="q" type="search" data-ph="tsearch" data-al="tsearch" autocomplete="off" enterkeyhint="search" placeholder="Rechercher : glycémie, NFS, vitamine D…">
+  <div class="cat" id="cats"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <p class="note" data-i="tnote">Tarifs indicatifs non conventionnés (sans prise en charge). Le laboratoire vous confirme le montant final.</p>
+</section>
+
+<!-- DEMANDE À DOMICILE -->
+<section class="page" id="p-request">
+  <h2 class="t" data-i="rt">Prélèvement à domicile</h2>
+  <p class="s" data-i="rs">Quatre étapes rapides. Le laboratoire vous rappelle pour confirmer le rendez-vous.</p>
+
+  <div id="req-form">
+    <div class="card">
+      <h3><span class="num">1</span> <span data-i="r1">Vos analyses</span></h3>
+      <div id="cartbox"></div>
+      <button type="button" class="btn btn-l full" style="margin-bottom:12px" data-go="tests"><span aria-hidden="true">➕</span> <span data-i="f_add">Ajouter des analyses</span></button>
+      <label class="check"><input type="checkbox" id="f-ordo"> <span data-i="f_ordo">J’ai une ordonnance (photo à envoyer)</span></label>
+      <p class="note" id="jeun-note" hidden>🍽️ <span data-i="jeun_note">Certaines analyses se font à jeun (8 à 12 h, l’eau est autorisée) : choisissez de préférence un créneau du matin.</span></p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">2</span> <span data-i="r2">Rendez-vous</span></h3>
+      <label class="fl2" for="f-date" data-i="f_date">Date souhaitée *</label>
+      <input class="fi" id="f-date" type="date" required>
+      <p class="fl2" id="slots-l" data-i="f_time">Créneau horaire (facultatif)</p>
+      <div class="slots" id="slots" role="radiogroup" aria-labelledby="slots-l"></div>
+      <p class="s" id="slots-empty" data-i="slots_none" hidden>Plus de créneau disponible ce jour-là : choisissez une autre date.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">3</span> <span data-i="r3">Vos coordonnées</span></h3>
+      <label class="fl2" for="f-name" data-i="f_name">Nom complet *</label>
+      <input class="fi" id="f-name" data-ph="ph_name" autocomplete="name" maxlength="80" required>
+      <label class="fl2" for="f-phone" data-i="f_phone">Téléphone *</label>
+      <input class="fi" id="f-phone" type="tel" inputmode="tel" data-ph="ph_phone" autocomplete="tel" maxlength="20" required>
+      <label class="fl2" for="f-addr" data-i="f_addr">Adresse *</label>
+      <input class="fi" id="f-addr" data-ph="ph_addr" autocomplete="street-address" maxlength="160" required>
+      <button type="button" class="gps" id="gps" data-act="gps"><span aria-hidden="true">📍</span> <span id="gps-t">Partager ma position GPS</span></button>
+      <details class="more">
+        <summary data-i="f_more">Plus de détails (facultatif)</summary>
+        <div class="row">
+          <div><label class="fl2" for="f-dob" data-i="f_dob">Date de naissance</label><input class="fi" id="f-dob" type="date" min="1900-01-01"></div>
+          <div><label class="fl2" for="f-sex" data-i="f_sex">Sexe</label>
+            <select class="fi" id="f-sex"><option value="" data-i="opt_none">—</option><option value="F" data-i="sex_f">Femme</option><option value="M" data-i="sex_m">Homme</option></select></div>
+        </div>
+        <label class="fl2" for="f-cov" data-i="f_cov">Prise en charge</label>
+        <select class="fi" id="f-cov">
+          <option value="aucune" data-i="cov_none">Sans prise en charge</option>
+          <option value="amo" data-i="cov_amo">AMO</option>
+          <option value="mutuelle_privee" data-i="cov_priv">Assurance / mutuelle privée</option>
+          <option value="autre" data-i="cov_other">Autre</option>
+        </select>
+      </details>
+      <label class="fl2" for="f-notes" data-i="f_notes">Notes</label>
+      <textarea class="fi" id="f-notes" data-ph="ph_notes" maxlength="500"></textarea>
+      <label class="check"><input type="checkbox" id="f-remember" checked> <span data-i="f_remember">Se souvenir de mes coordonnées sur ce téléphone</span></label>
+    </div>
+
+    <div class="card">
+      <h3><span class="num">4</span> <span data-i="r4">Récapitulatif</span></h3>
+      <div id="recap"></div>
+      <label class="check" id="consent-box"><input type="checkbox" id="f-consent"> <span><span data-i="f_consent">J’accepte que ZaidiLab utilise ces informations, y compris les analyses demandées, uniquement pour organiser mon prélèvement.</span> <a href="politique-confidentialite.html" target="_blank" rel="noopener" data-i="privacy">Confidentialité</a></span></label>
+      <div class="msg" id="rmsg" role="alert"></div>
+      <button type="button" class="btn btn-n full" id="sendbtn" data-act="send">📨 <span data-i="f_send">Envoyer la demande</span></button>
+      <p class="hint" id="send-hint"></p>
+    </div>
+  </div>
+
+  <div class="card done" id="req-done" role="status" hidden></div>
+  <div id="myreq"></div>
+</section>
+
+<!-- RÉSULTATS -->
+<section class="page" id="p-results">
+  <h2 class="t"><span aria-hidden="true">📄</span> <span data-i="rs_t">Mes résultats</span></h2>
+  <p class="s" data-i="rs_s">Indiquez votre nom et votre date de naissance : le laboratoire vous répond sur WhatsApp.</p>
+  <div class="card">
+    <label class="fl2" for="r-name" data-i="f_name">Nom complet *</label>
+    <input class="fi" id="r-name" data-ph="ph_name" autocomplete="name" maxlength="80">
+    <label class="fl2" for="r-dob" data-i="f_dob">Date de naissance</label>
+    <input class="fi" id="r-dob" type="date" min="1900-01-01">
+    <label class="fl2" for="r-ref" data-i="r_ref">N° de dossier (facultatif)</label>
+    <input class="fi" id="r-ref" data-ph="ph_ref" maxlength="30" autocomplete="off">
+    <div class="msg" id="r-msg" role="alert"></div>
+    <button type="button" class="btn btn-wa full" data-act="results"><span aria-hidden="true">💬</span> <span data-i="res_b">Demander mes résultats</span></button>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="page" id="p-guide">
+  <h2 class="t" data-i="gt">Guide avant votre analyse</h2>
+  <p class="s" data-i="gs">Comment bien vous préparer, simplement.</p>
+  <div id="acc"></div>
+  <div class="note">⚠️ <span data-i="gdisc">Conseils généraux. Suivez toujours les instructions de votre médecin ou du laboratoire.</span></div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="page" id="p-ai">
+  <h2 class="t"><span aria-hidden="true">🤖</span> <span data-i="at">Assistant ZaidiLab</span></h2>
+  <p class="s" data-i="as">Posez vos questions sur la préparation des analyses, les horaires, le prélèvement à domicile…</p>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="sug" id="sug"></div>
+  <div class="send">
+    <input class="fi" id="ai-in" data-ph="a_ph" data-al="a_ph" autocomplete="off" enterkeyhint="send" maxlength="300">
+    <button type="button" data-act="ask-send" data-al="a_send" aria-label="Envoyer">➤</button>
+  </div>
+  <div class="note" style="margin-top:8px">⚕️ <span data-i="adisc">Information générale, ne remplace pas l’avis d’un médecin. Je n’interprète pas les résultats.</span></div>
+</section>
+
+<!-- SUIVI -->
+<section class="page" id="p-track">
+  <h2 class="t"><span aria-hidden="true">📍</span> <span data-i="trk_t">Suivi en direct</span></h2>
+  <p class="s" data-i="trk_s">Position de notre préleveur pendant sa tournée.</p>
+  <div class="card" id="trk-code-box" hidden>
+    <label class="fl2" for="trk-code" data-i="trk_code">Code de suivi</label>
+    <input class="fi" id="trk-code" autocomplete="off" maxlength="40">
+    <button type="button" class="btn btn-n full" data-act="track-code"><span data-i="trk_go">Suivre</span></button>
+  </div>
+  <div class="card" id="t-idle"><h3><span aria-hidden="true">😴</span> <span data-i="trk_idle">Aucune tournée en cours</span></h3><p id="t-idle-d">Le suivi apparaît dès que le préleveur démarre sa tournée.</p>
+    <button type="button" class="btn btn-wa full" data-act="wa"><span aria-hidden="true">💬</span> WhatsApp</button></div>
+  <div id="t-live" hidden>
+    <div class="tbox"><span class="dot"></span><span data-i="trk_live">Préleveur en route</span><small id="t-time"></small></div>
+    <div id="tmap"></div>
+  </div>
+</section>
+
+<!-- PRÉLEVEUR -->
+<section class="page" id="p-prel">
+  <h2 class="t"><span aria-hidden="true">🩺</span> <span data-i="pr_t">Mode préleveur</span></h2>
+  <p class="s" data-i="pr_s">Diffuse ta position pendant ta tournée.</p>
+  <div class="card" id="pr-pin">
+    <label class="fl2" for="pr-code" data-i="pr_ph">Code PIN</label>
+    <input class="fi pin" id="pr-code" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+    <button type="button" class="btn btn-n full" data-act="prel-login"><span data-i="pr_enter">Entrer</span></button>
+    <p class="msg" id="pr-bad" role="alert"></p>
+  </div>
+  <div class="card" id="pr-lis" hidden>
+    <label class="fl2" for="pr-user" data-i="pr_user">Identifiant</label>
+    <input class="fi" id="pr-user" autocomplete="username" autocapitalize="none" maxlength="60">
+    <label class="fl2" for="pr-pass" data-i="pr_pass">Mot de passe</label>
+    <input class="fi" id="pr-pass" type="password" autocomplete="current-password" maxlength="128">
+    <button type="button" class="btn btn-n full" data-act="prel-login"><span data-i="pr_login">Se connecter</span></button>
+    <p class="msg" id="pr-bad2" role="alert"></p>
+  </div>
+  <div class="card" id="pr-main" hidden>
+    <p class="s" id="pr-hello" hidden></p>
+    <div class="tbox" style="box-shadow:none;background:#f3f8ff"><span class="dot off" id="pr-dot"></span><span id="pr-st"></span></div>
+    <button type="button" class="btn btn-t full" id="pr-start" data-act="prel-start">▶ <span data-i="pr_start">Démarrer la tournée</span></button>
+    <button type="button" class="btn btn-r full" id="pr-stop" data-act="prel-stop" hidden>■ <span data-i="pr_stop">Terminer la tournée</span></button>
+    <p class="msg" id="pr-err" role="alert"></p>
+    <div id="pr-tour"></div>
+    <div class="foot"><button type="button" data-act="prel-logout" data-i="pr_logout">Se déconnecter</button></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<button type="button" class="pill" id="pill" data-go="request"><span id="pill-t"></span><span aria-hidden="true">→</span></button>
+<div class="toast" id="toast" role="status" hidden><span data-i="upd">Nouvelle version disponible</span><button type="button" data-act="update" data-i="upd_b">Mettre à jour</button></div>
+
+<nav class="nav" aria-label="Navigation">
+  <button type="button" data-go="home"><i aria-hidden="true">🏡</i><span data-i="n1">Accueil</span></button>
+  <button type="button" data-go="tests"><i aria-hidden="true">🧪</i><span data-i="n2">Analyses</span></button>
+  <button type="button" class="mid" data-go="request"><i aria-hidden="true">🏠</i><span data-i="n3">Domicile</span></button>
+  <button type="button" data-go="guide"><i aria-hidden="true">📘</i><span data-i="n4">Guide</span></button>
+  <button type="button" data-go="ai"><i aria-hidden="true">🤖</i><span data-i="n5">Assistant</span></button>
+</nav>
+<noscript><p style="padding:20px;text-align:center">ZaidiLab — WhatsApp : <a href="https://wa.me/212601501476">06 01 50 14 76</a> · Tél. 05 39 35 60 54</p></noscript>
+</body>
+</html>

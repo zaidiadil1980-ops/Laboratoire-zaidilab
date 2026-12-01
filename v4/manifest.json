@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "ZaidiLab — Analyses Médicales Tanger",
+  "short_name": "ZaidiLab",
+  "description": "Laboratoire d'analyses médicales à Tanger — prélèvement à domicile 7j/7, analyses et tarifs, guide de préparation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12306b",
+  "theme_color": "#12306b",
+  "orientation": "portrait",
+  "lang": "fr",
+  "dir": "auto",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["health", "medical"],
+  "shortcuts": [
+    { "name": "Prélèvement à domicile", "short_name": "Domicile", "description": "Demander un prélèvement à domicile", "url": "./#request", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Analyses et tarifs", "short_name": "Analyses", "description": "Catalogue des analyses", "url": "./#tests", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes résultats", "short_name": "Résultats", "description": "Demander mes résultats", "url": "./#results", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
