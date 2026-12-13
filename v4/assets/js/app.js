@@ -676,6 +676,8 @@ async function majVisite(arg) {
 function majConnexion() { $('offline').hidden = navigator.onLine !== false; }
 function enregistrerServiceWorker() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  // App native (Capacitor) : les fichiers sont déjà dans l'app, pas de cache hors ligne en plus
+  if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
   S.avaitControleur = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (S.avaitControleur) $('toast').hidden = false;   // nouvelle version prête : on propose, on ne recharge pas de force

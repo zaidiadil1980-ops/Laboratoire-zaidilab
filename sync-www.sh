@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Copie les fichiers web statiques vers www/ (dossier source de l'app native Capacitor),
-# puis synchronise le projet iOS. À lancer chaque fois qu'index.html (ou les icônes,
-# manifest, service worker, politique de confidentialité) est modifié à la racine.
+# Copie l'app web v4/ dans www/ (dossier source des apps natives Capacitor),
+# puis synchronise les projets iOS et Android. À lancer après chaque modification de v4/.
 set -euo pipefail
 cd "$(dirname "$0")"
-cp index.html www/index.html
-cp manifest.json sw.js icon-192.png icon-512.png politique-confidentialite.html www/
-npx cap sync ios
-echo "www/ et ios/App/App/public mis à jour."
+rm -rf www
+mkdir www
+cp -R v4/. www/
+npx cap sync
+echo "www/, ios/ et android/ mis à jour."
