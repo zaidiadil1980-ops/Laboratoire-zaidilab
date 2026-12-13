@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zaidilab-v6';
+const CACHE_NAME = 'zaidilab-v8';
 const ASSETS = [
   './',
   './index.html',

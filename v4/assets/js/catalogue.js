@@ -86,7 +86,7 @@ export const ANALYSES = [
   {code:'HPSEL', nom:'Recherche Helicobacter pylori dans les selles', cat:'bac', prix:363, syn:'estomac estomago ulcere heces selles جرثومة المعدة المعدة البراز'},
   {code:'ASLO', nom:'ASLO', cat:'ser', prix:96.8, syn:'streptocoque angine anginas'},
   {code:'HPSER', nom:'Sérologie Helicobacter pylori', cat:'ser', prix:217.8, syn:'estomac estomago ulcere جرثومة المعدة المعدة'},
-  {code:'MYCOPL', nom:'Mycoplasmes génitaux', cat:'ser', prix:217.8, syn:'mycoplasma ist ets'},
+  {code:'MYCOPL', nom:'Mycoplasmes génitaux', cat:'bac', prix:217.8, syn:'mycoplasma ist ets'},
   {code:'VDRL', nom:'VDRL (quantitatif)', cat:'ser', prix:72.6, syn:'syphilis sifilis الزهري'},
   {code:'TPHA', nom:'TPHA (quantitatif)', cat:'ser', prix:121, syn:'syphilis sifilis الزهري'},
   {code:'TOXOG', nom:'Toxoplasmose IgG', cat:'ser', prix:121, syn:'toxo toxoplasmosis grossesse embarazo داء المقوسات الحمل'},

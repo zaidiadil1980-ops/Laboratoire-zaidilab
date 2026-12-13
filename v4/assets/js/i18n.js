@@ -32,7 +32,7 @@ fr: {
 
  tt: 'Catalogue des analyses', ts: 'Appuyez sur + pour ajouter une analyse à votre demande.',
  tsearch: 'Rechercher : glycémie, NFS, vitamine D…', all: 'Toutes',
- cats: { bio: 'Biochimie', hem: 'Hématologie', bac: 'Bactériologie', hor: 'Hormonologie', ser: 'Sérologie', imm: 'Immunologie', spe: 'Reproduction' },
+ cats: { bio: 'Biochimie', hem: 'Hématologie', bac: 'Microbiologie', hor: 'Hormonologie', ser: 'Sérologie & virologie', imm: 'Immunologie', spe: 'Reproduction' },
  none: 'Aucune analyse trouvée. Essayez un autre mot, ou indiquez-la dans les notes de votre demande.',
  count: n => `${n} analyse${n > 1 ? 's' : ''}`, fast: 'À jeun', p_req: 'Prix sur demande',
  tnote: 'Tarifs indicatifs non conventionnés (sans prise en charge). Le laboratoire vous confirme le montant final.',
@@ -138,7 +138,7 @@ es: {
 
  tt: 'Catálogo de análisis', ts: 'Pulsa + para añadir un análisis a tu solicitud.',
  tsearch: 'Buscar: glucemia, hemograma, vitamina D…', all: 'Todos',
- cats: { bio: 'Bioquímica', hem: 'Hematología', bac: 'Bacteriología', hor: 'Hormonas', ser: 'Serología', imm: 'Inmunología', spe: 'Reproducción' },
+ cats: { bio: 'Bioquímica', hem: 'Hematología', bac: 'Microbiología', hor: 'Hormonas', ser: 'Serología y virología', imm: 'Inmunología', spe: 'Reproducción' },
  none: 'No se encontró ningún análisis. Prueba otra palabra o indícalo en las notas de tu solicitud.',
  count: n => `${n} análisis`, fast: 'En ayunas', p_req: 'Precio a consultar',
  tnote: 'Tarifas orientativas no concertadas (sin cobertura). El laboratorio te confirma el importe final.',
@@ -244,7 +244,7 @@ ar: {
 
  tt: 'دليل التحاليل', ts: 'اضغطوا + لإضافة تحليل إلى طلبكم.',
  tsearch: 'ابحثوا: السكر، تحليل الدم، فيتامين د…', all: 'الكل',
- cats: { bio: 'الكيمياء الحيوية', hem: 'أمراض الدم', bac: 'البكتيريولوجيا', hor: 'الهرمونات', ser: 'المصليات', imm: 'المناعة', spe: 'الخصوبة' },
+ cats: { bio: 'الكيمياء الحيوية', hem: 'أمراض الدم', bac: 'الميكروبيولوجيا', hor: 'الهرمونات', ser: 'المصليات والفيروسات', imm: 'المناعة', spe: 'الخصوبة' },
  none: 'لم يتم العثور على أي تحليل. جربوا كلمة أخرى أو اذكروه في ملاحظات طلبكم.',
  count: n => tahlil(n), fast: 'على الريق', p_req: 'الثمن عند الطلب',
  tnote: 'أسعار تقريبية غير متعاقد عليها (بدون تغطية صحية). يؤكد لكم المختبر المبلغ النهائي.',
