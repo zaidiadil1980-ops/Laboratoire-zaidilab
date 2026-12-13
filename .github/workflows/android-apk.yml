@@ -3,7 +3,7 @@ name: APK Android de prueba
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['android/**', 'v4/**', 'package.json', 'package-lock.json', 'capacitor.config.ts', '.github/workflows/android-apk.yml']
+    paths: ['android/**', 'v4/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/android-apk.yml']
 
 permissions:
   contents: read

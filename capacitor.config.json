@@ -1,0 +1,8 @@
+{
+  "appId": "com.zaidilab.app",
+  "appName": "ZaidiLab",
+  "webDir": "www",
+  "android": {
+    "includePlugins": []
+  }
+}
