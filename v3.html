@@ -256,7 +256,7 @@ html[dir=rtl] input[type=tel]{text-align:right}
     <p data-i="ct_d"></p>
     <button class="btn btn-n full" onclick="go('track')">🛵 <span data-i="ct_b"></span></button>
   </div>
-  <div class="foot">ZaidiLab © Tanger<br><a href="politique-confidentialite.html" target="_blank" rel="noopener" data-i="privacy"></a> · <a href="#" onclick="go('prel');return false" data-i="prel_link"></a></div>
+  <div class="foot">ZaidiLab © Tanger<br><a href="politique-confidentialite.html" target="_blank" rel="noopener" data-i="privacy"></a></div>
 </section>
 
 <!-- TESTS -->
@@ -448,8 +448,8 @@ const A=[
 ["Recherche Helicobacter pylori dans les selles", "bac", 363.0],
 ["ASLO", "ser", 96.8],
 ["Sérologie Helicobacter pylori", "ser", 217.8],
-["Mycoplasmes génitaux", "ser", 217.8],
-["VRDL (quantitatif)", "ser", 72.6],
+["Mycoplasmes génitaux", "bac", 217.8],
+["VDRL (quantitatif)", "ser", 72.6],
 ["TPHA (quantitatif)", "ser", 121.0],
 ["Toxoplasmose IgG", "ser", 121.0],
 ["Toxoplasmose IgM", "ser", 181.5],
@@ -518,14 +518,14 @@ fr:{
  open:'Ouvert maintenant',closed:'Fermé actuellement',until:'jusqu’à',opens:'ouvre à',
  n1:'Accueil',n2:'Analyses',n3:'Domicile',n4:'Guide',n5:'Assistant',
  tt:'Catalogue des analyses',ts:'Appuyez sur + pour ajouter une analyse à votre demande.',tsearch:'🔍 Rechercher une analyse…',all:'Toutes',
- cats:{bio:'Biochimie',hem:'Hématologie',bac:'Bactériologie',hor:'Hormonologie',ser:'Sérologie',imm:'Immunologie',spe:'Reproduction'},
+ cats:{bio:'Biochimie',hem:'Hématologie',bac:'Microbiologie',hor:'Hormonologie',ser:'Sérologie & virologie',imm:'Immunologie',spe:'Reproduction'},
  none:'Aucune analyse trouvée.',pill:(n,t)=>`🧪 ${n} analyse${n>1?'s':''} · ${t} MAD`,
  rt:'Prélèvement à domicile',rs:'Remplissez le formulaire, la demande arrive directement au laboratoire.',
  f_name:'Nom complet *',f_phone:'Téléphone *',f_addr:'Adresse *',f_date:'Date souhaitée *',f_time:'Créneau horaire',f_tests:'Analyses souhaitées',f_add:'Ajouter des analyses',f_notes:'Notes / ordonnance',
  ph_name:'Ex : Fatima Benali',ph_addr:'Rue, quartier — Tanger',ph_notes:'À jeun, ordonnance, informations utiles…',
  gps:'Partager ma position GPS',gps_w:'Localisation…',gps_ok:'Position enregistrée ✔',gps_ko:'Position indisponible — réessayez',
  cartempty:'Aucune analyse sélectionnée (facultatif : précisez dans les notes).',total:'Total estimé',
- f_send:'Envoyer la demande',f_zone:'Zone de déplacement',z1:'Tanger centre · +50 MAD',z2:'Périphérie / hors centre · +100 MAD',fee:'Service à domicile',pnote:'Le prix des analyses vous est confirmé par le laboratoire au téléphone.',ok_t:'Demande envoyée ✅',ok_s:'Le laboratoire vous rappelle très vite pour confirmer.',ok_wa:'Aussi sur WhatsApp',ok_call:'Appeler le labo',ok_mail:'Envoyer par e-mail',sent_fail:'Envoi indisponible : on ouvre WhatsApp.',f_hint:'Le laboratoire vous rappelle pour confirmer le rendez-vous.',f_err:'Remplissez : nom, téléphone, adresse et date.',
+ f_send:'Envoyer la demande',f_zone:'Zone de déplacement',z1:'Tanger centre · +50 MAD',z2:'Périphérie / hors centre · +100 MAD',fee:'Service à domicile',pnote:'Le prix des analyses vous est confirmé par le laboratoire au téléphone.',ok_t:'Demande envoyée ✅',ok_s:'Le laboratoire vous rappelle très vite pour confirmer.',ok_wa:'Aussi sur WhatsApp',ok_call:'Appeler le labo',ok_mail:'Envoyer par e-mail',sent_fail:'Envoi indisponible : on ouvre WhatsApp.',wa_go:'WhatsApp s’ouvre avec votre demande prête : appuyez sur Envoyer pour la transmettre au laboratoire.',f_hint:'Le laboratoire vous rappelle pour confirmer le rendez-vous.',f_err:'Remplissez : nom, téléphone, adresse et date.',
  gt:'Guide avant votre analyse',gs:'Comment bien vous préparer, simplement.',
  g:[
   ['🥣','Faut-il être à jeun ?','Pour la glycémie et le bilan lipidique, venez à jeun depuis 8 à 12 heures (l’eau est autorisée). Évitez l’alcool la veille. La NFS, la CRP et la plupart des sérologies ne demandent pas de jeûne.'],
@@ -559,14 +559,14 @@ es:{
  open:'Abierto ahora',closed:'Cerrado ahora',until:'hasta las',opens:'abre a las',
  n1:'Inicio',n2:'Análisis',n3:'Domicilio',n4:'Guía',n5:'Asistente',
  tt:'Catálogo de análisis',ts:'Pulsa + para añadir un análisis a tu solicitud.',tsearch:'🔍 Buscar un análisis…',all:'Todos',
- cats:{bio:'Bioquímica',hem:'Hematología',bac:'Bacteriología',hor:'Hormonas',ser:'Serología',imm:'Inmunología',spe:'Reproducción'},
+ cats:{bio:'Bioquímica',hem:'Hematología',bac:'Microbiología',hor:'Hormonas',ser:'Serología y virología',imm:'Inmunología',spe:'Reproducción'},
  none:'No se encontró ningún análisis.',pill:(n,t)=>`🧪 ${n} análisis · ${t} MAD`,
  rt:'Toma de muestra a domicilio',rs:'Rellena el formulario y la solicitud llega directa al laboratorio.',
  f_name:'Nombre completo *',f_phone:'Teléfono *',f_addr:'Dirección *',f_date:'Fecha deseada *',f_time:'Franja horaria',f_tests:'Análisis deseados',f_add:'Añadir análisis',f_notes:'Notas / receta',
  ph_name:'Ej: Fatima Benali',ph_addr:'Calle, barrio — Tánger',ph_notes:'En ayunas, receta, datos útiles…',
  gps:'Compartir mi ubicación GPS',gps_w:'Localizando…',gps_ok:'Ubicación guardada ✔',gps_ko:'Ubicación no disponible — reintenta',
  cartempty:'Ningún análisis seleccionado (opcional: indícalo en las notas).',total:'Total estimado',
- f_send:'Enviar solicitud',f_zone:'Zona de desplazamiento',z1:'Tánger centro · +50 MAD',z2:'Afueras / fuera del centro · +100 MAD',fee:'Servicio a domicilio',pnote:'El laboratorio te confirma por teléfono el precio de los análisis.',ok_t:'Solicitud enviada ✅',ok_s:'El laboratorio te llamará muy pronto para confirmar.',ok_wa:'También por WhatsApp',ok_call:'Llamar al laboratorio',ok_mail:'Enviar por correo',sent_fail:'Envío no disponible: abrimos WhatsApp.',f_hint:'El laboratorio te llamará para confirmar la cita.',f_err:'Rellena: nombre, teléfono, dirección y fecha.',
+ f_send:'Enviar solicitud',f_zone:'Zona de desplazamiento',z1:'Tánger centro · +50 MAD',z2:'Afueras / fuera del centro · +100 MAD',fee:'Servicio a domicilio',pnote:'El laboratorio te confirma por teléfono el precio de los análisis.',ok_t:'Solicitud enviada ✅',ok_s:'El laboratorio te llamará muy pronto para confirmar.',ok_wa:'También por WhatsApp',ok_call:'Llamar al laboratorio',ok_mail:'Enviar por correo',sent_fail:'Envío no disponible: abrimos WhatsApp.',wa_go:'WhatsApp se abre con su solicitud lista: pulse Enviar para mandarla al laboratorio.',f_hint:'El laboratorio te llamará para confirmar la cita.',f_err:'Rellena: nombre, teléfono, dirección y fecha.',
  gt:'Guía antes de tu análisis',gs:'Cómo prepararte bien, de forma sencilla.',
  g:[
   ['🥣','¿Hay que ir en ayunas?','Para la glucemia y el perfil lipídico ven en ayunas de 8 a 12 horas (se puede beber agua). Evita el alcohol la víspera. El hemograma, la PCR y la mayoría de serologías no requieren ayuno.'],
@@ -600,14 +600,14 @@ ar:{
  open:'مفتوح الآن',closed:'مغلق حاليا',until:'إلى غاية',opens:'يفتح على',
  n1:'الرئيسية',n2:'التحاليل',n3:'المنزل',n4:'الدليل',n5:'المساعد',
  tt:'دليل التحاليل',ts:'اضغطوا + لإضافة تحليل إلى طلبكم.',tsearch:'🔍 ابحثوا عن تحليل…',all:'الكل',
- cats:{bio:'الكيمياء الحيوية',hem:'أمراض الدم',bac:'البكتيريولوجيا',hor:'الهرمونات',ser:'المصليات',imm:'المناعة',spe:'الخصوبة'},
+ cats:{bio:'الكيمياء الحيوية',hem:'أمراض الدم',bac:'الميكروبيولوجيا',hor:'الهرمونات',ser:'المصليات والفيروسات',imm:'المناعة',spe:'الخصوبة'},
  none:'لم يتم العثور على أي تحليل.',pill:(n,t)=>`🧪 ${n} تحليل · ${t} درهم`,
  rt:'أخذ العينة في المنزل',rs:'املؤوا الاستمارة وسيصل الطلب مباشرة إلى المختبر.',
  f_name:'الاسم الكامل *',f_phone:'الهاتف *',f_addr:'العنوان *',f_date:'التاريخ المرغوب *',f_time:'الفترة الزمنية',f_tests:'التحاليل المطلوبة',f_add:'إضافة تحاليل',f_notes:'ملاحظات / وصفة طبية',
  ph_name:'مثال: فاطمة بنعلي',ph_addr:'الشارع، الحي — طنجة',ph_notes:'صائم، وصفة طبية، معلومات مفيدة…',
  gps:'مشاركة موقعي GPS',gps_w:'جاري التحديد…',gps_ok:'تم حفظ الموقع ✔',gps_ko:'الموقع غير متاح — أعيدوا المحاولة',
  cartempty:'لم يتم اختيار أي تحليل (اختياري: اذكروه في الملاحظات).',total:'المجموع التقديري',
- f_send:'إرسال الطلب',f_zone:'منطقة التنقل',z1:'وسط طنجة · \u2066+50\u2069 درهم',z2:'الضواحي / خارج الوسط · \u2066+100\u2069 درهم',fee:'خدمة أخذ العينة في المنزل',pnote:'سيؤكد لكم المختبر ثمن التحاليل عبر الهاتف.',ok_t:'تم إرسال الطلب ✅',ok_s:'سيتصل بكم المختبر قريبا للتأكيد.',ok_wa:'أيضا عبر واتساب',ok_call:'اتصلوا بالمختبر',ok_mail:'إرسال بالبريد',sent_fail:'الإرسال غير متاح: سنفتح واتساب.',f_hint:'سيتصل بكم المختبر لتأكيد الموعد.',f_err:'املؤوا: الاسم والهاتف والعنوان والتاريخ.',
+ f_send:'إرسال الطلب',f_zone:'منطقة التنقل',z1:'وسط طنجة · \u2066+50\u2069 درهم',z2:'الضواحي / خارج الوسط · \u2066+100\u2069 درهم',fee:'خدمة أخذ العينة في المنزل',pnote:'سيؤكد لكم المختبر ثمن التحاليل عبر الهاتف.',ok_t:'تم إرسال الطلب ✅',ok_s:'سيتصل بكم المختبر قريبا للتأكيد.',ok_wa:'أيضا عبر واتساب',ok_call:'اتصلوا بالمختبر',ok_mail:'إرسال بالبريد',sent_fail:'الإرسال غير متاح: سنفتح واتساب.',wa_go:'سيفتح واتساب وطلبكم جاهز: اضغطوا على إرسال لتصل إلى المختبر.',f_hint:'سيتصل بكم المختبر لتأكيد الموعد.',f_err:'املؤوا: الاسم والهاتف والعنوان والتاريخ.',
  gt:'دليل ما قبل التحليل',gs:'كيف تستعدون بشكل صحيح وبسهولة.',
  g:[
   ['🥣','هل يجب أن أكون صائما؟','بالنسبة لسكر الدم وتحليل الدهون يُرجى الحضور صائما من 8 إلى 12 ساعة (يُسمح بالماء). تجنبوا الكحول في اليوم السابق. تحليل تعداد الدم وCRP ومعظم المصليات لا تتطلب صياما.'],
@@ -687,7 +687,7 @@ function setCat(x){cat=x;renderCats();renderTests()}
 function renderTests(){
   const q=($('q').value||'').toLowerCase().trim();
   const items=A.map((a,i)=>[a,i]).filter(([a])=>(cat==='all'||a[1]===cat)&&(a[0].toLowerCase().includes(q)||T().cats[a[1]].toLowerCase().includes(q)));
-  $('list').innerHTML=items.length?items.map(([a,i])=>`<div class="test ${cart.has(i)?'sel':''}"><div class="ic">${CAT[a[1]]}</div><div class="in"><b>${a[0]}${a[3]?' ⭐':''}</b><small>${T().cats[a[1]]}</small></div>${SHOW_PRICES?`<span class="price ltr">${fm(a[2])} MAD</span>`:''}<button class="add" onclick="tog(${i})">${cart.has(i)?'✓':'+'}</button></div>`).join(''):`<p class="s" style="text-align:center;padding:30px">${T().none}</p>`;
+  $('list').innerHTML=items.length?items.map(([a,i])=>`<div class="test ${cart.has(i)?'sel':''}"><div class="ic">${CAT[a[1]]}</div><div class="in"><b>${a[0]}${a[3]?' ⭐':''}</b><small>${T().cats[a[1]]}</small></div>${SHOW_PRICES?`<span class="price ltr">${fm(a[2])} MAD</span>`:''}<button class="add" aria-label="${a[0]}" aria-pressed="${cart.has(i)}" onclick="tog(${i})">${cart.has(i)?'✓':'+'}</button></div>`).join(''):`<p class="s" style="text-align:center;padding:30px">${T().none}</p>`;
 }
 function tog(i){cart.has(i)?cart.delete(i):cart.add(i);saveCart();renderTests();renderCart();updatePill()}
 
@@ -724,7 +724,7 @@ async function sendReq(){
    +(ids.length?`\n\n🔬 Analyses :\n${ids.map(i=>'• '+A[i][0]).join('\n')}`:'')
    +`\n🚗 Déplacement : ${fee} MAD`+(SHOW_PRICES?`\n💰 Total estimé : ${fm(tot)} MAD`:'')
    +(notes?`\n\n📝 ${notes}`:'')+`\n\n(Langue du patient : ${lang.toUpperCase()})`;
-  if(!SHEETS_URL.startsWith('https://')){m.textContent=T().sent_fail;m.className='msg err';wa(msg);return}
+  if(!SHEETS_URL.startsWith('https://')){m.textContent=T().wa_go;m.className='msg';wa(msg);return}
   const btn=$('sendbtn');btn.disabled=true;
   try{
     await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nom:n,tel:p,adresse:a,date:d,creneau:slot,gps:gpsLink,analyses:ids.map(i=>A[i][0]).join(', '),deplacement:fee,total:tot,notes:notes,langue:lang})});
@@ -839,7 +839,7 @@ async function prelStop(){
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 
 /* ====== INIT ====== */
-setLang(lang);go('home');
+setLang(lang);go(location.hash==='#preleveur'?'prel':'home');
 setInterval(renderStatus,60000);
 </script>
 </body>
