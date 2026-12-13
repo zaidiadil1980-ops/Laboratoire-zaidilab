@@ -201,7 +201,7 @@ function ligneAnalyse(a) {
   return `<div class="test${sel ? ' sel' : ''}"><div class="ic" aria-hidden="true">${CATEGORIES[a.cat] || '🧪'}</div>`
     + `<div class="in"><b>${esc(a.nom)}${a.pop ? ' <span aria-hidden="true">⭐</span>' : ''}</b>`
     + `<small>${esc(t.cats[a.cat] || '')}${a.jeun ? ` · <span class="tag">🍽️ ${esc(t.fast)}</span>` : ''}</small></div>`
-    + (CONFIG.tarifs.afficher ? prixHtml(a.prix) : '')
+    + (CONFIG.tarifs.afficher && CONFIG.tarifs.prixUnitaires !== false ? prixHtml(a.prix) : '')
     + `<button type="button" class="add" data-act="tog" data-arg="${esc(a.code)}" aria-pressed="${sel}" aria-label="${esc((sel ? t.rem_l : t.add_l)(a.nom))}">${sel ? '✓' : '+'}</button></div>`;
 }
 function afficherAnalyses() {
@@ -261,7 +261,7 @@ function afficherCreneaux() {
 function afficherPanier() {
   const c = calculer(), t = T();
   $('cartbox').innerHTML = c.items.length
-    ? c.items.map(a => `<div class="mini"><span>${esc(a.nom)}${a.jeun ? ' <span class="tag" aria-hidden="true">🍽️</span>' : ''}${CONFIG.tarifs.afficher ? ' · ' + prixHtml(a.prix) : ''}</span>`
+    ? c.items.map(a => `<div class="mini"><span>${esc(a.nom)}${a.jeun ? ' <span class="tag" aria-hidden="true">🍽️</span>' : ''}${CONFIG.tarifs.afficher && CONFIG.tarifs.prixUnitaires !== false ? ' · ' + prixHtml(a.prix) : ''}</span>`
       + `<button type="button" data-act="tog" data-arg="${esc(a.code)}" aria-label="${esc(t.rem_l(a.nom))}">✕</button></div>`).join('')
     : `<p class="s">${esc(t.cartempty)}</p>`;
   $('jeun-note').hidden = !c.jeun;

@@ -40,6 +40,7 @@ export const CONFIG = {
 
   tarifs: {
     afficher: true,            // false = masquer les prix dans l'app
+    prixUnitaires: false,      // false = pas de prix par analyse, seulement le total (décision du 13/12/2026)
     type: 'non_conventionne'   // les prix affichés sont le tarif non conventionné
   },
 
