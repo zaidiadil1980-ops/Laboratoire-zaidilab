@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ZaidiLab</string>
+    <string name="title_activity_main">ZaidiLab</string>
+    <string name="package_name">com.zaidilab.app</string>
+    <string name="custom_url_scheme">com.zaidilab.app</string>
+</resources>
