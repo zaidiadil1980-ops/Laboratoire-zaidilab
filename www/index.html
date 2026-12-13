@@ -368,7 +368,8 @@ const WA_NUM='212601501476';
 const API_PROXY='';
 // URL de l'application web Google Apps Script (Google Sheets). Vide = désactivé.
 // Prix : false tant que la grille tarifaire officielle n'est pas fournie (le site public ne publie aucun prix)
-const SHOW_PRICES=true; // tarif non conventionné (liste fournie par le laboratoire)
+const SHOW_PRICES=true; // tarif non conventionné (liste fournie par le laboratoire) : le TOTAL est affiché
+const SHOW_UNIT_PRICES=false; // false = le prix de chaque analyse n'est pas affiché, seulement le total
 const FEE=50; // service à domicile, ajouté automatiquement
 const fm=v=>(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'').replace('.',',');
 const SHEETS_URL='VOTRE_URL_APPS_SCRIPT_ICI';
@@ -541,7 +542,7 @@ fr:{
  chips:['Dois-je être à jeun ?','Comment faire l’ECBU ?','Horaires','Prélèvement à domicile'],
  adisc:'Information générale, ne remplace pas l’avis d’un médecin. Je n’interprète pas les résultats.',
  think:'…',a_off:'(Mode hors-ligne)',
- kb:{hours:'Nous sommes ouverts du lundi au vendredi de 7h30 à 21h, et le week-end de 8h à 18h.',home:'Nous faisons le prélèvement à domicile 7j/7. Allez dans l’onglet « Domicile » et envoyez votre demande directement depuis l’application.',price:'Les prix sont dans l’onglet « Analyses » (tarif non conventionné). Pour le prélèvement à domicile, 50 MAD sont ajoutés automatiquement. Avec une mutuelle conventionnée, le laboratoire vous confirme le montant.',results:'Pour vos résultats, écrivez-nous sur WhatsApp avec votre nom et votre date de naissance.',def:'Je n’ai pas bien compris. Essayez : « jeûne », « urine », « spermogramme », « horaires », « domicile » — ou contactez le laboratoire sur WhatsApp.'},
+ kb:{hours:'Nous sommes ouverts du lundi au vendredi de 7h30 à 21h, et le week-end de 8h à 18h.',home:'Nous faisons le prélèvement à domicile 7j/7. Allez dans l’onglet « Domicile » et envoyez votre demande directement depuis l’application.',price:'Choisissez vos analyses : le total s’affiche dans l’onglet « Domicile » (tarif non conventionné). Pour le prélèvement à domicile, 50 MAD sont ajoutés automatiquement. Avec une mutuelle conventionnée, le laboratoire vous confirme le montant.',results:'Pour vos résultats, écrivez-nous sur WhatsApp avec votre nom et votre date de naissance.',def:'Je n’ai pas bien compris. Essayez : « jeûne », « urine », « spermogramme », « horaires », « domicile » — ou contactez le laboratoire sur WhatsApp.'},
  kw:{0:['jeun','glyc','cholest','lipid'],1:['ecbu','urine'],2:['sperm'],3:['hormon','cortisol','prolactine','tsh'],4:['hcg','enceinte','grossesse'],5:['médic','medic','traitement','biotine'],hours:['horaire','ouvert','heure'],home:['domicile','déplac','chez moi'],price:['prix','tarif','coût','combien'],results:['résultat','resultat']},
  dn:['Biochimie','Hématologie','Hormonologie','Immunologie','Microbiologie','Virologie','Biologie moléculaire (PCR)','Spermologie','Biologie de la reproduction']
 },
@@ -582,7 +583,7 @@ es:{
  chips:['¿Hay que ir en ayunas?','¿Cómo recoger la orina?','Horario','Toma a domicilio'],
  adisc:'Información general; no sustituye al médico. No interpreto resultados.',
  think:'…',a_off:'(Modo sin conexión)',
- kb:{hours:'Abrimos de lunes a viernes de 7:30 a 21:00 y el fin de semana de 8:00 a 18:00.',home:'Hacemos la toma a domicilio los 7 días. Ve a la pestaña «Domicilio» y envía tu solicitud directamente desde la aplicación.',price:'Los precios están en la pestaña «Análisis» (tarifa no convencionada). Para la toma a domicilio se añaden 50 MAD automáticamente. Con mutua convencionada, el laboratorio te confirma el importe.',results:'Para tus resultados escríbenos por WhatsApp con tu nombre y fecha de nacimiento.',def:'No te he entendido bien. Prueba: «ayuno», «orina», «espermiograma», «horario», «domicilio» — o contacta al laboratorio por WhatsApp.'},
+ kb:{hours:'Abrimos de lunes a viernes de 7:30 a 21:00 y el fin de semana de 8:00 a 18:00.',home:'Hacemos la toma a domicilio los 7 días. Ve a la pestaña «Domicilio» y envía tu solicitud directamente desde la aplicación.',price:'Elija sus análisis: el total aparece en la pestaña «Domicilio» (tarifa no convencionada). Para la toma a domicilio se añaden 50 MAD automáticamente. Con mutua convencionada, el laboratorio te confirma el importe.',results:'Para tus resultados escríbenos por WhatsApp con tu nombre y fecha de nacimiento.',def:'No te he entendido bien. Prueba: «ayuno», «orina», «espermiograma», «horario», «domicilio» — o contacta al laboratorio por WhatsApp.'},
  kw:{0:['ayun','gluc','colest','lip'],1:['orina','urocult','ecbu'],2:['esperm'],3:['hormon','cortisol','prolact','tsh'],4:['hcg','embaraz'],5:['medic','trat','biotin'],hours:['horari','abiert','hora'],home:['domicil','casa'],price:['precio','tarifa','cuant','cuánto','coste'],results:['resultad']},
  dn:['Bioquímica','Hematología','Hormonas','Inmunología','Microbiología','Virología','Biología molecular (PCR)','Espermiograma','Biología de la reproducción']
 },
@@ -623,7 +624,7 @@ ar:{
  chips:['هل يجب أن أكون صائما؟','كيف أجمع البول؟','أوقات العمل','أخذ العينة في المنزل'],
  adisc:'معلومات عامة ولا تغني عن استشارة الطبيب. لا أفسر النتائج.',
  think:'…',a_off:'(وضع بدون اتصال)',
- kb:{hours:'نفتح من الاثنين إلى الجمعة من 7:30 إلى 21:00، وفي عطلة نهاية الأسبوع من 8:00 إلى 18:00.',home:'نقوم بأخذ العينات في المنزل طوال أيام الأسبوع. افتحوا تبويب «المنزل» وأرسلوا طلبكم عبر واتساب.',price:'الأسعار في تبويب «التحاليل» (التعريفة غير المتعاقد عليها). تضاف \u206650\u2069 درهم تلقائيا لخدمة أخذ العينة في المنزل. مع التغطية الصحية المتعاقدة، يؤكد لكم المختبر المبلغ.',results:'لنتائجكم راسلونا عبر واتساب مع الاسم وتاريخ الازدياد.',def:'لم أفهم جيدا. جربوا: «صيام»، «بول»، «المني»، «أوقات العمل»، «المنزل» — أو تواصلوا مع المختبر عبر واتساب.'},
+ kb:{hours:'نفتح من الاثنين إلى الجمعة من 7:30 إلى 21:00، وفي عطلة نهاية الأسبوع من 8:00 إلى 18:00.',home:'نقوم بأخذ العينات في المنزل طوال أيام الأسبوع. افتحوا تبويب «المنزل» وأرسلوا طلبكم عبر واتساب.',price:'اختاروا تحاليلكم وسيظهر المجموع في تبويب «المنزل» (التعريفة غير المتعاقد عليها). تضاف \u206650\u2069 درهم تلقائيا لخدمة أخذ العينة في المنزل. مع التغطية الصحية المتعاقدة، يؤكد لكم المختبر المبلغ.',results:'لنتائجكم راسلونا عبر واتساب مع الاسم وتاريخ الازدياد.',def:'لم أفهم جيدا. جربوا: «صيام»، «بول»، «المني»، «أوقات العمل»، «المنزل» — أو تواصلوا مع المختبر عبر واتساب.'},
  kw:{0:['صائم','صيام','سكر','كوليسترول','دهون'],1:['بول','ecbu'],2:['مني','حيوانات'],3:['هرمون','كورتيزول','برولاكتين','tsh'],4:['حمل','hcg'],5:['دواء','أدوية','علاج','بيوتين'],hours:['وقت','أوقات','مفتوح','ساعة'],home:['منزل','بيت','المنزل'],price:['ثمن','سعر','أسعار','كم'],results:['نتيجة','نتائج']},
  dn:['الكيمياء الحيوية','أمراض الدم','الهرمونات','المناعة','الأحياء الدقيقة','علم الفيروسات','البيولوجيا الجزيئية (PCR)','تحليل المني','بيولوجيا التكاثر']
 }};
@@ -687,7 +688,7 @@ function setCat(x){cat=x;renderCats();renderTests()}
 function renderTests(){
   const q=($('q').value||'').toLowerCase().trim();
   const items=A.map((a,i)=>[a,i]).filter(([a])=>(cat==='all'||a[1]===cat)&&(a[0].toLowerCase().includes(q)||T().cats[a[1]].toLowerCase().includes(q)));
-  $('list').innerHTML=items.length?items.map(([a,i])=>`<div class="test ${cart.has(i)?'sel':''}"><div class="ic">${CAT[a[1]]}</div><div class="in"><b>${a[0]}${a[3]?' ⭐':''}</b><small>${T().cats[a[1]]}</small></div>${SHOW_PRICES?`<span class="price ltr">${fm(a[2])} MAD</span>`:''}<button class="add" aria-label="${a[0]}" aria-pressed="${cart.has(i)}" onclick="tog(${i})">${cart.has(i)?'✓':'+'}</button></div>`).join(''):`<p class="s" style="text-align:center;padding:30px">${T().none}</p>`;
+  $('list').innerHTML=items.length?items.map(([a,i])=>`<div class="test ${cart.has(i)?'sel':''}"><div class="ic">${CAT[a[1]]}</div><div class="in"><b>${a[0]}${a[3]?' ⭐':''}</b><small>${T().cats[a[1]]}</small></div>${SHOW_UNIT_PRICES?`<span class="price ltr">${fm(a[2])} MAD</span>`:''}<button class="add" aria-label="${a[0]}" aria-pressed="${cart.has(i)}" onclick="tog(${i})">${cart.has(i)?'✓':'+'}</button></div>`).join(''):`<p class="s" style="text-align:center;padding:30px">${T().none}</p>`;
 }
 function tog(i){cart.has(i)?cart.delete(i):cart.add(i);saveCart();renderTests();renderCart();updatePill()}
 
@@ -701,7 +702,7 @@ function feeV(){return FEE}
 function renderCart(){
   const ids=[...cart];
   const sub=ids.reduce((s,i)=>s+A[i][2],0),fee=feeV(),tot=sub+fee;
-  $('cartbox').innerHTML=(ids.length?ids.map(i=>`<div class="mini"><span>${A[i][0]}${SHOW_PRICES?` · <b class="ltr">${fm(A[i][2])} MAD</b>`:''}</span><button onclick="tog(${i})">✕</button></div>`).join(''):`<p class="s" style="margin:0 0 8px">${T().cartempty}</p>`)+`${SHOW_PRICES?`<div class="mini"><span>${T().fee}</span><b class="ltr">${fee} MAD</b></div>`:''}<div class="tot"><span>${SHOW_PRICES?T().total:T().fee}</span><span class="ltr">${fm(SHOW_PRICES?tot:fee)} MAD</span></div>${SHOW_PRICES?'':`<p class="s" style="margin:6px 0 0;font-size:12px">${T().pnote}</p>`}`;
+  $('cartbox').innerHTML=(ids.length?ids.map(i=>`<div class="mini"><span>${A[i][0]}${SHOW_UNIT_PRICES?` · <b class="ltr">${fm(A[i][2])} MAD</b>`:''}</span><button onclick="tog(${i})">✕</button></div>`).join(''):`<p class="s" style="margin:0 0 8px">${T().cartempty}</p>`)+`${SHOW_PRICES?`<div class="mini"><span>${T().fee}</span><b class="ltr">${fee} MAD</b></div>`:''}<div class="tot"><span>${SHOW_PRICES?T().total:T().fee}</span><span class="ltr">${fm(SHOW_PRICES?tot:fee)} MAD</span></div>${SHOW_PRICES?'':`<p class="s" style="margin:6px 0 0;font-size:12px">${T().pnote}</p>`}`;
 }
 function getGPS(){
   if(!navigator.geolocation){$('gps-t').textContent=T().gps_ko;return}
